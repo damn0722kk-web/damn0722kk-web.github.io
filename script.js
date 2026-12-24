@@ -9,10 +9,7 @@ function setLang(lang) {
   langButton.lang = lang === 'zh' ? 'en' : 'zh-Hant';
   try { localStorage.setItem('lang', lang); } catch (e) {}
 }
-langButton.addEventListener('click', () => {
-  setLang(root.dataset.lang === 'zh' ? 'en' : 'zh');
-  translate();
-});
+langButton.addEventListener('click', () => setLang(root.dataset.lang === 'zh' ? 'en' : 'zh'));
 try { if (localStorage.getItem('lang') === 'en') setLang('en'); } catch (e) {}
 
 // 選一位訪客：換介紹、換配色，也把相關內容排到前面；再按一次就取消
@@ -83,39 +80,6 @@ big.addEventListener('click', () => big.close());
 
 // ── 動態效果（系統設定「減少動態」時全部關閉）──
 const still = matchMedia('(prefers-reduced-motion: reduce)');
-
-// 文字亂跳：第一次切換語言時，看得到的標題亂跳一下就停；之後再切換就直接換字
-const SCRAMBLE_MS = 550;
-const GLYPHS = '譯言語訳文字話통역말글ことばヤク'; // 中文標題用；英文標題只打亂自己的字母，寬度才不會變
-const running = new Map();
-function scramble(el, lang) {
-  const old = running.get(el);
-  if (old) clearInterval(old.timer);
-  const text = old ? old.text : el.textContent;
-  const glyphs = lang === 'zh' ? GLYPHS : text.replace(/\s/g, '');
-  const start = performance.now();
-  const timer = setInterval(() => {
-    const done = Math.floor(((performance.now() - start) / SCRAMBLE_MS) * (text.length + 1));
-    if (done > text.length) {
-      clearInterval(timer);
-      running.delete(el);
-      el.textContent = text;
-      return;
-    }
-    el.textContent = [...text].map((c, i) => (i < done || c === ' ' ? c : glyphs[Math.floor(Math.random() * glyphs.length)])).join('');
-  }, 45);
-  running.set(el, { timer, text });
-}
-let translated = false;
-function translate() {
-  if (still.matches || translated) return;
-  translated = true;
-  const lang = root.dataset.lang;
-  document.querySelectorAll(`h2 .${lang}, h3 .${lang}`).forEach((el) => {
-    const box = el.getBoundingClientRect();
-    if (box.width && box.bottom > 0 && box.top < innerHeight) scramble(el, lang);
-  });
-}
 
 // 首頁大字：譯場停 3 秒，日文、韓文的「翻譯」各出現 0.8 秒，再回到譯場，一直循環
 // 捲到看不見、切到別的分頁，或滑鼠停在字上時暫停
