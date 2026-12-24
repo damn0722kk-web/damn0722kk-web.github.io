@@ -182,6 +182,22 @@ footer h2{margin:0 0 20px max(0px,calc((100% - 1180px)/2));background:#fff}
 .mail{font-weight:900;font-size:clamp(20px,3vw,34px);overflow-wrap:anywhere}
 .made{margin-top:20px;font-size:15px}
 
+/* 動態效果 */
+/* 水波紋：按鈕點下去，從手指的位置泛開一圈網點 */
+.pick button,.bar button,.work .go a,.more-songs{position:relative;overflow:hidden}
+.ripple{position:absolute;width:var(--s);height:var(--s);left:var(--x);top:var(--y0);margin:calc(var(--s)/-2) 0 0 calc(var(--s)/-2);border-radius:50%;pointer-events:none;color:inherit;background:radial-gradient(circle,currentColor 38%,transparent 42%) 0 0/9px 9px;animation:ripple .55s ease-out forwards}
+@keyframes ripple{from{transform:scale(0);opacity:.7}to{transform:scale(1);opacity:0}}
+/* 灰色占位塊：Spotify 和 YouTube 還沒載入前先顯示形狀 */
+.loading{animation:wait 1.4s ease-in-out infinite alternate}
+.cols .loading{background:linear-gradient(#4a4a4a 0 0) 16px 16px/120px 120px no-repeat,linear-gradient(#4a4a4a 0 0) 152px 26px/45% 18px no-repeat,linear-gradient(#4a4a4a 0 0) 152px 56px/28% 14px no-repeat,#282828}
+.clip .loading{background:linear-gradient(#4a4a4a 0 0) 14px calc(100% - 44px)/60% 16px no-repeat,linear-gradient(#4a4a4a 0 0) 14px calc(100% - 20px)/38% 12px no-repeat,#282828}
+@keyframes wait{from{opacity:1}to{opacity:.55}}
+/* 邊框流光：剛點的那首歌，光沿著邊框跑三圈，之後留下綠框 */
+@property --beam{syntax:"<angle>";inherits:false;initial-value:0deg}
+.cols li.picked{position:relative}
+.cols li.picked::after{content:"";position:absolute;left:-5px;right:-5px;bottom:1px;height:162px;border-radius:17px;padding:3px;pointer-events:none;background:conic-gradient(from var(--beam),transparent 0 62%,var(--y) 88%,#fff 97%,transparent) , #1ed760;-webkit-mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);animation:beam 2.2s linear 3}
+@keyframes beam{to{--beam:360deg}}
+
 @media(max-width:820px){
   body{font-size:16px}
   .bar{flex-wrap:wrap;gap:0 12px;padding-block:7px 2px}
@@ -216,4 +232,4 @@ footer h2{margin:0 0 20px max(0px,calc((100% - 1180px)/2));background:#fff}
   .pick button{padding:12px 13px}
   .strip li{padding:12px 10px 14px}
 }
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before{transition:none!important;animation:none!important}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}}

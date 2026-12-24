@@ -9,7 +9,10 @@ function setLang(lang) {
   langButton.lang = lang === 'zh' ? 'en' : 'zh-Hant';
   try { localStorage.setItem('lang', lang); } catch (e) {}
 }
-langButton.addEventListener('click', () => setLang(root.dataset.lang === 'zh' ? 'en' : 'zh'));
+langButton.addEventListener('click', () => {
+  setLang(root.dataset.lang === 'zh' ? 'en' : 'zh');
+  translate();
+});
 try { if (localStorage.getItem('lang') === 'en') setLang('en'); } catch (e) {}
 
 // 選一位訪客：換介紹、換配色，也把相關內容排到前面；再按一次就取消
@@ -77,3 +80,77 @@ document.querySelectorAll('.exp img').forEach((img) => {
   });
 });
 big.addEventListener('click', () => big.close());
+
+// ── 動態效果（系統設定「減少動態」時全部關閉）──
+const still = matchMedia('(prefers-reduced-motion: reduce)');
+
+// 文字亂跳：切換語言時，看得到的標題先亂跳，再停在正確的字
+const SCRAMBLE_MS = 550;
+const GLYPHS = '譯言語訳文字話통역말글ことばヤク'; // 中文標題用；英文標題只打亂自己的字母，寬度才不會變
+const running = new Map();
+function scramble(el, lang) {
+  const old = running.get(el);
+  if (old) clearInterval(old.timer);
+  const text = old ? old.text : el.textContent;
+  const glyphs = lang === 'zh' ? GLYPHS : text.replace(/\s/g, '');
+  const start = performance.now();
+  const timer = setInterval(() => {
+    const done = Math.floor(((performance.now() - start) / SCRAMBLE_MS) * (text.length + 1));
+    if (done > text.length) {
+      clearInterval(timer);
+      running.delete(el);
+      el.textContent = text;
+      return;
+    }
+    el.textContent = [...text].map((c, i) => (i < done || c === ' ' ? c : glyphs[Math.floor(Math.random() * glyphs.length)])).join('');
+  }, 45);
+  running.set(el, { timer, text });
+}
+function translate() {
+  if (still.matches) return;
+  const lang = root.dataset.lang;
+  document.querySelectorAll(`${innerWidth > 820 ? `.bar nav .${lang}, ` : ''}h2 .${lang}, h3 .${lang}, .ask .${lang}`).forEach((el) => {
+    const box = el.getBoundingClientRect();
+    if (box.width && box.bottom > 0 && box.top < innerHeight) scramble(el, lang);
+  });
+}
+
+// 首頁大字：打開網站時，日文、韓文的「翻譯」各閃一次，最後停在「譯場」
+const heroWord = document.querySelector('.h-zh');
+if (!still.matches && scrollY < 200) {
+  ['翻訳', '통역', '譯場'].forEach((word, i) => setTimeout(() => { heroWord.textContent = word; }, 350 + i * 260));
+}
+
+// 水波紋：滑鼠、手指、鍵盤都會觸發
+document.querySelectorAll('.pick button, .bar button, .work .go a, .more-songs').forEach((el) => {
+  el.addEventListener('click', (e) => {
+    if (still.matches) return;
+    const box = el.getBoundingClientRect();
+    const byKey = e.detail === 0;
+    const dot = document.createElement('span');
+    dot.className = 'ripple';
+    dot.setAttribute('aria-hidden', 'true');
+    dot.style.setProperty('--s', `${box.width * 2}px`);
+    dot.style.setProperty('--x', `${byKey ? box.width / 2 : e.clientX - box.left}px`);
+    dot.style.setProperty('--y0', `${byKey ? box.height / 2 : e.clientY - box.top}px`);
+    dot.addEventListener('animationend', () => dot.remove());
+    el.append(dot);
+  });
+});
+
+// 灰色占位塊：播放器載入後就拿掉
+document.querySelectorAll('.cols iframe, .clip iframe').forEach((frame) => {
+  frame.classList.add('loading');
+  frame.addEventListener('load', () => frame.classList.remove('loading'), { once: true });
+});
+
+// 邊框流光：標出剛點的那首歌（播放器在別的網站裡，只能從焦點判斷點了哪一個）
+let watch;
+function markSong() {
+  const song = document.activeElement?.closest?.('.cols li');
+  if (!song || song.classList.contains('picked')) return;
+  music.querySelector('.picked')?.classList.remove('picked');
+  song.classList.add('picked');
+}
+addEventListener('blur', () => { clearInterval(watch); watch = setInterval(markSong, 250); });
+addEventListener('focus', () => clearInterval(watch));
