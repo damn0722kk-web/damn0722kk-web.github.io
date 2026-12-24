@@ -127,7 +127,7 @@ figcaption{font-size:14px;line-height:1.6;color:var(--soft);padding-top:8px}
 .poster{max-width:380px;justify-self:end;width:100%}
 
 .off dl{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:34px}
-.off dl div{--t:#ffc4db;--o:#ff9cc3;border:var(--line);padding:20px 18px 22px;background:radial-gradient(circle,var(--o) 30%,transparent 33%) 0 0/14px 14px var(--t);transform:rotate(-1.5deg)}
+.off dl div{display:flex;flex-direction:column;justify-content:center;--t:#ffc4db;--o:#ff9cc3;border:var(--line);padding:20px 18px 22px;background:radial-gradient(circle,var(--o) 30%,transparent 33%) 0 0/14px 14px var(--t);transform:rotate(-1.5deg)}
 .off dl div:nth-child(2){--t:#fff0a3;--o:#ffdc4a;transform:rotate(1.2deg)}
 .off dl div:nth-child(3){--t:#a9ebe0;--o:#74d3c5;transform:rotate(-.8deg)}
 .off dl div:nth-child(4){--t:#ffd3ad;--o:#ffb37a;transform:rotate(1.5deg)}
