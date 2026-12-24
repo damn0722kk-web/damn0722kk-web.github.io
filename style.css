@@ -70,7 +70,7 @@ h1{font-weight:900;line-height:1.02;display:flex;flex-wrap:wrap;align-items:base
 /* 三種語言的招呼語 */
 .tape{overflow:hidden;background:var(--k);color:var(--y);transform:rotate(-1.4deg) scale(1.02);font-weight:900;font-size:22px;padding:9px 0;position:relative;z-index:2}
 .tape div{display:flex;width:max-content;animation:run 48s linear infinite}
-.tape span{padding:0 26px}.tape span:nth-child(3n+2){color:#fff}
+.tape span{padding:0 26px}.tape span:nth-child(2n){color:#fff}.tape [lang=ko]{font-family:"Noto Sans KR","Noto Sans CJK KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif}
 .tape:hover div{animation-play-state:paused}
 @keyframes run{to{transform:translateX(-50%)}}
 
