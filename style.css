@@ -126,9 +126,10 @@ figcaption{font-size:14px;line-height:1.6;color:var(--soft);padding-top:8px}
 .flip{grid-template-columns:1fr 1.25fr}
 .poster{max-width:380px;justify-self:end;width:100%}
 
-.off dl{display:grid;grid-template-columns:1fr 1.5fr;gap:16px;margin-top:34px}
+.off dl{display:grid;grid-template-columns:1fr 1fr 1.6fr;gap:16px;margin-top:34px}
 .off dl div{border:var(--line);padding:26px 28px;min-height:190px;display:flex;flex-direction:column;justify-content:flex-end;background:radial-gradient(circle,#ff9cc3 30%,transparent 33%) 0 0/14px 14px #ffc4db;transform:rotate(-1.5deg)}
-.off dl div+div{background:radial-gradient(circle,#74d3c5 30%,transparent 33%) 0 0/14px 14px #a9ebe0;transform:rotate(1deg)}
+.off dl div:nth-child(2){background:radial-gradient(circle,#b494ff 30%,transparent 33%) 0 0/14px 14px #d9c8ff;transform:rotate(1.2deg)}
+.off dl div:nth-child(3){background:radial-gradient(circle,#74d3c5 30%,transparent 33%) 0 0/14px 14px #a9ebe0;transform:rotate(1deg)}
 dt{font-weight:900;font-size:clamp(38px,5vw,60px);line-height:1.15;color:#fff;-webkit-text-stroke:9px var(--k);paint-order:stroke fill}
 dd{align-self:flex-start;background:#fff;border:3px solid var(--k);padding:4px 12px;margin-top:12px;font-weight:500}
 
