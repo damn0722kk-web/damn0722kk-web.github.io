@@ -84,7 +84,7 @@ big.addEventListener('click', () => big.close());
 // ── 動態效果（系統設定「減少動態」時全部關閉）──
 const still = matchMedia('(prefers-reduced-motion: reduce)');
 
-// 文字亂跳：切換語言時，看得到的標題先亂跳，再停在正確的字
+// 文字亂跳：第一次切換語言時，看得到的標題亂跳一下就停；之後再切換就直接換字
 const SCRAMBLE_MS = 550;
 const GLYPHS = '譯言語訳文字話통역말글ことばヤク'; // 中文標題用；英文標題只打亂自己的字母，寬度才不會變
 const running = new Map();
@@ -106,20 +106,31 @@ function scramble(el, lang) {
   }, 45);
   running.set(el, { timer, text });
 }
+let translated = false;
 function translate() {
-  if (still.matches) return;
+  if (still.matches || translated) return;
+  translated = true;
   const lang = root.dataset.lang;
-  document.querySelectorAll(`${innerWidth > 820 ? `.bar nav .${lang}, ` : ''}h2 .${lang}, h3 .${lang}, .ask .${lang}`).forEach((el) => {
+  document.querySelectorAll(`h2 .${lang}, h3 .${lang}`).forEach((el) => {
     const box = el.getBoundingClientRect();
     if (box.width && box.bottom > 0 && box.top < innerHeight) scramble(el, lang);
   });
 }
 
-// 首頁大字：打開網站時，日文、韓文的「翻譯」各閃一次，最後停在「譯場」
+// 首頁大字：譯場停 3 秒，日文、韓文的「翻譯」各出現 0.8 秒，再回到譯場，一直循環
+// 捲到看不見、切到別的分頁，或滑鼠停在字上時暫停
 const heroWord = document.querySelector('.h-zh');
-if (!still.matches && scrollY < 200) {
-  ['翻訳', '통역', '譯場'].forEach((word, i) => setTimeout(() => { heroWord.textContent = word; }, 350 + i * 260));
+const HERO = [['譯場', 3000], ['翻訳', 800], ['통역', 800]];
+let heroAt = 0;
+function nextWord() {
+  const busy = heroAt === 0 && (still.matches || document.hidden || heroWord.matches(':hover') || heroWord.getBoundingClientRect().bottom < 0);
+  if (!busy) {
+    heroAt = (heroAt + 1) % HERO.length;
+    heroWord.textContent = HERO[heroAt][0];
+  }
+  setTimeout(nextWord, HERO[heroAt][1]);
 }
+setTimeout(nextWord, 1000);
 
 // 水波紋：滑鼠、手指、鍵盤都會觸發
 document.querySelectorAll('.pick button, .bar button, .work .go a, .more-songs').forEach((el) => {
