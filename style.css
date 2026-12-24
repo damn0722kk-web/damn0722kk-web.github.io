@@ -125,6 +125,7 @@ figcaption{font-size:14px;line-height:1.6;color:var(--soft);padding-top:8px}
 .piece{display:grid;grid-template-columns:1.25fr 1fr;gap:24px clamp(28px,5vw,64px);align-items:center;margin-top:36px}
 .piece h3{font-weight:900;font-size:25px;line-height:1.5;margin-bottom:6px}
 .shot{display:block}
+.points{list-style:square;padding-left:1.2em;margin:8px 0}
 .flip{grid-template-columns:1fr 1.25fr}
 .poster{max-width:380px;justify-self:end;width:100%}
 
