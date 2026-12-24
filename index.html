@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" data-lang="zh" data-visitor="none">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>譯場 In Between｜王家楷 Kevin Wang</title>
+<meta name="description" content="王家楷的個人網站：在中文、英文和日文之間，也在教室和博物館之間。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M3 4h26v18H15l-7 7v-7H3z' fill='%23ffd21f' stroke='%2318171c' stroke-width='3'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#about"><span class="zh">跳到內容</span><span class="en">Skip to content</span></a>
+
+<header class="bar">
+  <a class="name" href="#top"><span class="zh">王家楷</span><span class="en">Kevin Wang</span></a>
+  <nav aria-label="主選單">
+    <a href="#about"><span class="zh">關於</span><span class="en">About</span></a>
+    <a href="#experience"><span class="zh">經歷</span><span class="en">Experience</span></a>
+    <a href="#work"><span class="zh">作品</span><span class="en">Work</span></a>
+    <a href="#offhours"><span class="zh">興趣</span><span class="en">Interests</span></a>
+    <a href="#music"><span class="zh">歌單</span><span class="en">Music</span></a>
+    <a href="#contact"><span class="zh">聯絡</span><span class="en">Contact</span></a>
+  </nav>
+  <button id="lang" type="button" lang="en">English</button>
+</header>
+
+<main id="top">
+
+<!-- 首頁：一頁漫畫分鏡 -->
+<section class="wall">
+  <div class="page">
+    <div class="panel title"><div class="in">
+      <h1><span class="h-zh">譯場</span> <span class="h-en" lang="en">In Between</span></h1>
+      <p class="who">王家楷 <span lang="en">Kevin Wang</span></p>
+    </div></div>
+    <figure class="panel portrait"><div class="in"><img src="images/kevin-museum.jpg" width="580" height="695" alt="王家楷站在臺灣股票博物館入口的館名牆前"></div></figure>
+    <div class="panel say"><div class="in">
+      <p class="lead zh">我在中文、英文和日文之間，也在教室和博物館之間。我做的事大多很像：把一件事，說成對方聽得懂的樣子。</p>
+      <p class="lead en">I work between Chinese, English and Japanese, and between classrooms and a museum. Most of what I do comes down to one thing: saying something so the other person understands it.</p>
+      <p class="ask" id="ask"><span class="zh">你今天是哪一位訪客？</span><span class="en">Who is visiting today?</span></p>
+          <div class="pick" role="group" aria-labelledby="ask">
+            <button type="button" data-v="student" aria-pressed="false"><span class="zh">學生</span><span class="en">A student</span></button>
+            <button type="button" data-v="teacher" aria-pressed="false"><span class="zh">老師</span><span class="en">A teacher</span></button>
+            <button type="button" data-v="museum" aria-pressed="false"><span class="zh">博物館觀眾</span><span class="en">A museum visitor</span></button>
+          </div>
+      <div class="reply" aria-live="polite">
+            <div data-for="none">
+              <p><span class="zh">選一個身分，我換一種方式介紹自己。</span><span class="en">Pick one, and I will introduce myself differently.</span></p>
+            </div>
+            <div data-for="student">
+              <p><span class="zh">你好，我是家楷。單字背不起來沒關係，我們先弄懂它在說什麼。</span><span class="en">Hi, I’m Kevin. If the word won’t stick, that’s fine. Let’s first work out what it is saying.</span></p>
+              <p class="go"><a href="#teaching"><span class="zh">看我怎麼陪讀</span><span class="en">See my tutoring</span></a><a href="#gsat"><span class="zh">試試學測刷題工具</span><span class="en">Try the exam practice tool</span></a></p>
+            </div>
+            <div data-for="teacher">
+              <p><span class="zh">老師好，我正在修師培和雙語教學，想知道語言和學科怎麼一起教。</span><span class="en">Hello. I’m training as a teacher in bilingual education, and I want to know how language and subject content can be taught together.</span></p>
+              <p class="go"><a href="#about"><span class="zh">看我為什麼想教書</span><span class="en">Why I want to teach</span></a><a href="#work"><span class="zh">看教學作品</span><span class="en">See teaching projects</span></a></p>
+            </div>
+            <div data-for="museum">
+              <p><span class="zh">歡迎光臨。今天要聽中文，還是 English？</span><span class="en">Welcome. Would you like the tour in English, or 中文?</span></p>
+              <p class="go"><a href="#guiding"><span class="zh">看導覽經歷</span><span class="en">See my museum work</span></a></p>
+            </div>
+          </div>
+    </div></div>
+    <p class="pop" aria-hidden="true"><span data-for="none">Hi!</span><span data-for="student">加油！</span><span data-for="teacher">老師好！</span><span data-for="museum">Welcome!</span></p>
+  </div>
+</section>
+<div class="tape" aria-hidden="true"><div><span>你好</span><span lang="en">Hello</span><span lang="ja">こんにちは</span><span>歡迎光臨</span><span lang="en">Welcome</span><span lang="ja">ようこそ</span><span>你好</span><span lang="en">Hello</span><span lang="ja">こんにちは</span><span>歡迎光臨</span><span lang="en">Welcome</span><span lang="ja">ようこそ</span><span>你好</span><span lang="en">Hello</span><span lang="ja">こんにちは</span><span>歡迎光臨</span><span lang="en">Welcome</span><span lang="ja">ようこそ</span><span>你好</span><span lang="en">Hello</span><span lang="ja">こんにちは</span><span>歡迎光臨</span><span lang="en">Welcome</span><span lang="ja">ようこそ</span></div></div>
+
+<!-- 關於 -->
+<section class="about" id="about">
+  <h2><span class="zh">關於我</span><span class="en">About</span></h2>
+  <blockquote>
+    <p class="zh">師者，薪火相傳。<br>一人所學終究有限，若能點亮另一個人，火光便走得更遠。我願做那個傳火的人。</p>
+    <p class="en">Teaching passes a flame from hand to hand. What one person learns is limited, but light another, and the fire travels further. I would like to be one of those who carry it.</p>
+  </blockquote>
+  <div class="facts">
+    <p class="zh">國立政治大學英文系四年級，輔系日文，正在修習師資培育課程與雙語教學次專長。畢業於國立員林高中。</p>
+    <p class="en">I am a senior in English at National Chengchi University (NCCU), with a minor in Japanese. I am also in the teacher education program, specializing in bilingual education. I graduated from National Yuanlin Senior High School.</p>
+  </div>
+</section>
+
+<!-- 經歷 -->
+<section class="exp" id="experience">
+  <h2><span class="zh">經歷</span><span class="en">Experience</span></h2>
+
+  <div class="group g-red" id="guiding">
+    <h3><span class="zh">導覽</span><span class="en">Guiding</span></h3>
+    <div class="items">
+      <article class="with-photo">
+        <div>
+          <h4><span class="zh">臺灣股票博物館 中英雙語導覽員</span><span class="en">Bilingual guide, Taiwan Stock Museum</span></h4>
+          <p class="when"><span class="zh">2026 年起</span><span class="en">Since 2026</span></p>
+          <p><span class="zh">用中文和英文，帶觀眾認識基金、股票與它的歷史。</span><span class="en">In Chinese and English, I introduce visitors to funds, stocks and their history.</span></p>
+        </div>
+        <figure><img loading="lazy" src="images/guide.jpg" width="707" height="772" alt="王家楷在股票規格展板前示範導覽"><figcaption><span class="zh">「股票規格」展板前</span><span class="en">At the panel on certificate formats</span></figcaption></figure>
+      </article>
+    </div>
+  </div>
+
+  <div class="group g-green" id="teaching">
+    <h3><span class="zh">教學</span><span class="en">Teaching</span></h3>
+    <div class="items two">
+      <article>
+        <h4><span class="zh">英文家教</span><span class="en">Private English tutor</span></h4>
+        <p><span class="zh">教過國小、國中到高中的學生。</span><span class="en">I have taught elementary, junior high and senior high school students.</span></p>
+      </article>
+      <article>
+        <h4><span class="zh">樂服社區關懷協會 課輔志工</span><span class="en">Volunteer tutor, 樂服社區關懷協會 (community care association)</span></h4>
+        <p class="when"><span class="zh">2026 年 9 月起</span><span class="en">Since September 2026</span></p>
+        <p><span class="zh">陪社區的孩子寫功課、讀書。</span><span class="en">I help children in the community with homework and reading.</span></p>
+      </article>
+    </div>
+  </div>
+
+  <div class="group g-blue">
+    <h3><span class="zh">學術</span><span class="en">Academic</span></h3>
+    <div class="items">
+      <div class="two">
+        <article>
+          <h4><span class="zh">國科會計畫 兼任研究助理</span><span class="en">Part-time research assistant, NSTC project</span></h4>
+          <p class="when"><span class="zh">2026 年 8 月起</span><span class="en">Since August 2026</span></p>
+        </article>
+        <article>
+          <h4><span class="zh">政大英文系辦公室 工讀生</span><span class="en">Student assistant, NCCU English department office</span></h4>
+          <p class="when"><span class="zh">2024 年起</span><span class="en">Since 2024</span></p>
+        </article>
+      </div>
+      <article class="with-photo">
+        <div>
+          <h4><span class="zh">學術研討會 工作人員</span><span class="en">Staff at academic conferences</span></h4>
+          <p class="when"><span class="zh">2024 年起</span><span class="en">Since 2024</span></p>
+          <p><span class="zh">我曾負責報到接待、議程計時、場地引導與攝影紀錄，每一項工作都讓我學到不同的事。</span><span class="en">I have handled registration, session timing, venue guidance and photography. Each job taught me something different.</span></p>
+        </div>
+        <figure><img loading="lazy" src="images/conference-staff.jpg" width="580" height="350" alt="研討會工作人員在餐點桌後合照，其他人臉部已打馬賽克"><figcaption><span class="zh">和工作夥伴合照</span><span class="en">With fellow staff</span></figcaption></figure>
+      </article>
+      <ol class="strip">
+        <li><b><span class="zh">咦？</span><span class="en">Huh?</span></b><p><span class="zh">今年 11 月的文山國際研討會，一位線上講者臨時無法完成發表。</span><span class="en">At this November’s Wenshan conference, an online speaker suddenly could not finish presenting.</span></p></li>
+        <li><b><span class="zh">確認！</span><span class="en">Check!</span></b><p><span class="zh">我先向講者確認情況，確定無法進行。</span><span class="en">I checked with the speaker first and confirmed it could not go on.</span></p></li>
+        <li><b><span class="zh">報告！</span><span class="en">Report!</span></b><p><span class="zh">我立即向主席報告並提出建議，由主席請下一位講者提前發表。</span><span class="en">I reported to the chair at once with a suggestion, and the chair invited the next speaker to go early.</span></p></li>
+        <li><b><span class="zh">準時！</span><span class="en">On time!</span></b><p><span class="zh">整場會議準時進行。現場工作最重要的是判斷、即時溝通，並清楚自己的分際。</span><span class="en">The session ran on time. What matters most on site is judgment, quick communication and knowing your role.</span></p></li>
+      </ol>
+      <div class="banners">
+        <figure><img loading="lazy" src="images/wenshan-2026.jpg" width="660" height="220" alt="2026 文山 x 台莎國際研討會布條"><figcaption>2026 <span class="zh">文山 x 台莎國際研討會</span><span class="en">Wenshan x TSA</span></figcaption></figure>
+        <figure><img loading="lazy" src="images/wenshan-2025.jpg" width="648" height="216" alt="2025 EDIS + Wenshan 會場看板"><figcaption>2025 EDIS + Wenshan</figcaption></figure>
+      </div>
+    </div>
+  </div>
+
+  <div class="group g-purple">
+    <h3><span class="zh">校園</span><span class="en">Campus</span></h3>
+    <div class="items">
+      <article>
+        <h4><span class="zh">回到員林高中，介紹政大</span><span class="en">Back at Yuanlin High, introducing NCCU</span></h4>
+        <p class="measure"><span class="zh">我以校友的身分回到母校，參與政大招生宣傳。不少學弟妹覺得門檻太高，經過攤位就直接略過。我想告訴他們：別讓既定印象先否定了自己。能把親身走過的路說給他們聽，是很難得的經驗。</span><span class="en">I returned to my old school as an alumnus to help with NCCU’s recruitment. Many students walked past our table, sure they could never get in. I wanted to tell them not to rule themselves out because of an impression. Being able to share a road I had walked myself meant a lot.</span></p>
+        <div class="pair">
+          <figure><img loading="lazy" src="images/yuanlin-fair.jpg" width="1100" height="825" alt="王家楷在員林高中大學博覽會向學生介紹政大，學生臉部已打馬賽克"></figure>
+          <figure><img loading="lazy" src="images/yuanlin-booth.jpg" width="1000" height="778" alt="政大招生攤位合照，其他人臉部已打馬賽克"></figure>
+        </div>
+      </article>
+      <article>
+        <h4><span class="zh">政大包種茶節 副召</span><span class="en">Deputy convener, NCCU Baozhong Tea Festival</span></h4>
+        <p class="measure"><span class="zh">和系上夥伴一起擺攤，向來訪的人介紹英文系。</span><span class="en">I ran the booth with classmates and introduced the English department to visitors.</span></p>
+        <div class="trio">
+          <figure><img loading="lazy" src="images/tea-sign.jpg" width="535" height="740" alt="王家楷撐傘，手持政大英國語文學系的牌子"></figure>
+          <figure><img loading="lazy" src="images/tea-booth.jpg" width="786" height="524" alt="在包種茶節攤位合照，其他人臉部已打馬賽克"></figure>
+          <figure><img loading="lazy" src="images/tea-talk.jpg" width="785" height="523" alt="在攤位上向訪客說明，其他人臉部已打馬賽克"></figure>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- 作品 -->
+<section class="work" id="work">
+  <h2><span class="zh">作品</span><span class="en">Work</span></h2>
+  <p class="note"><span class="zh">以下都是與組員協作完成的。</span><span class="en">All of these were made together with teammates.</span></p>
+
+  <article class="piece" id="gsat">
+    <a class="shot" href="https://sites.google.com/view/gsatagent-7000/full-page-embed" target="_blank" rel="noopener"><img loading="lazy" src="images/gsat-agent.jpg" width="1024" height="544" alt="英文學測刷題 Agent 的單字測驗畫面"></a>
+    <div>
+      <h3><span class="zh">英文學測刷題 Agent</span><span class="en">GSAT English practice agent</span></h3>
+      <p><span class="zh">先用 7000 單字測驗打底，再練 110 到 115 年的學測考古題。答錯的字會收進弱點單字本。</span><span class="en">Students build vocabulary with a quiz, then practice past college entrance exam questions from 2021 to 2026. Missed words go into a review list.</span></p>
+      <p class="go"><a href="https://sites.google.com/view/gsatagent-7000/full-page-embed" target="_blank" rel="noopener"><span class="zh">開啟刷題工具</span><span class="en">Open the practice tool</span></a></p>
+    </div>
+  </article>
+
+  <article class="piece flip">
+    <a class="shot poster" href="images/photo-contest.jpg" target="_blank"><img loading="lazy" src="images/photo-contest.jpg" width="1000" height="1415" alt="2026 第一屆教育的意象攝影賽宣傳海報"></a>
+    <div>
+      <h3><span class="zh">第一屆「教育的意象」攝影賽</span><span class="en">“Images of Education” photography contest</span></h3>
+      <p><span class="zh">政大師培學會在 2026 年舉辦的首屆比賽，邀請政大、政大附中與政大實小的師生，用影像談教育。我協助邀請傳播學院的教師擔任評審，並負責評審聯繫、活動行政與溝通。</span><span class="en">In 2026 the NCCU teacher education student association held its first contest, inviting students and teachers from NCCU and its affiliated schools to show education in pictures. I helped invite judges from the College of Communication, and handled judge liaison and event administration.</span></p>
+    </div>
+  </article>
+
+  <article class="piece">
+    <a class="shot" href="https://damn0722kk-web.github.io/trash-to-treasure-game/" target="_blank" rel="noopener"><img loading="lazy" src="images/trash-game.jpg" width="1024" height="812" alt="廢物改造王盲盒挑戰的遊戲畫面"></a>
+    <div>
+      <h3><span class="zh">廢物改造王</span><span class="en">Trash to Triumph</span></h3>
+      <p><span class="zh">搭配高中英文課文 From Trash to Triumph 的互動教學遊戲。學生抽兩張盲盒卡，和 AI 一起想點子、畫圖，做成英文海報。</span><span class="en">An interactive classroom game for the senior high English lesson “From Trash to Triumph.” Students draw two mystery cards, brainstorm and draw with AI, then make a poster in English.</span></p>
+      <p class="go"><a href="https://damn0722kk-web.github.io/trash-to-treasure-game/" target="_blank" rel="noopener"><span class="zh">開始玩</span><span class="en">Play the game</span></a></p>
+    </div>
+  </article>
+</section>
+
+<!-- 興趣 -->
+<section class="off" id="offhours">
+  <h2><span class="zh">興趣</span><span class="en">Interests</span></h2>
+  <dl>
+    <div><dt><span class="zh">吉他</span><span class="en">Guitar</span></dt></div>
+    <div><dt><span class="zh">荒野亂鬥</span><span class="en">Brawl Stars</span></dt><dd><span class="zh">用 Claude 剪片，上傳到 YouTube Shorts。</span><span class="en">I edit clips with Claude and upload them to YouTube Shorts.</span></dd></div>
+  </dl>
+</section>
+<!-- 推薦歌單：Spotify 官方播放器 -->
+<section class="music" id="music">
+  <h2><span class="zh">推薦歌單</span><span class="en">Playlist</span></h2>
+  <p class="hint"><span class="zh">按封面旁的播放鍵就能試聽。</span><span class="en">Press play next to a cover to listen.</span></p>
+  <div class="cols">
+    <div>
+      <h3><span class="zh">華語</span><span class="en">Mandarin</span></h3>
+      <ul>
+        <li>
+          <h4><span class="zh">盧廣仲</span><span class="en">Crowd Lu</span></h4>
+          <p><span class="zh">台灣創作歌手。這首收錄在 2009 年的專輯《七天》。</span><span class="en">Taiwanese singer-songwriter. This one is from his 2009 album 七天.</span></p>
+          <iframe title="Spotify：最寂寞的時候，盧廣仲" src="https://open.spotify.com/embed/track/13XImQFLYbIvtXP1kQC76F?theme=0" width="100%" height="152" loading="lazy" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"></iframe>
+        </li>
+        <li>
+          <h4><span class="zh">周杰倫</span><span class="en">Jay Chou</span></h4>
+          <p><span class="zh">把 R&amp;B、嘻哈和中國風寫進華語流行樂。這首出自 2001 年的《范特西》。</span><span class="en">He brought R&amp;B, hip-hop and Chinese styles into Mandopop. From Fantasy (2001).</span></p>
+          <iframe title="Spotify：簡單愛，周杰倫" src="https://open.spotify.com/embed/track/3L9cP65b3kgGLsEletlZ8I?theme=0" width="100%" height="152" loading="lazy" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"></iframe>
+        </li>
+        <li>
+          <h4><span class="zh">椅子樂團</span><span class="en">The Chairs</span></h4>
+          <p><span class="zh">台灣獨立樂團，復古的民謠搖滾，和聲很好聽。</span><span class="en">A Taiwanese indie band with a vintage folk-rock sound and warm harmonies.</span></p>
+          <iframe title="Spotify：日常的鏡頭，椅子樂團" src="https://open.spotify.com/embed/track/1eV8d10G3S0YbK5Zn0Q20I?theme=0" width="100%" height="152" loading="lazy" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"></iframe>
+        </li>
+        <li>
+          <h4><span class="zh">張震嶽</span><span class="en">A-Yue</span></h4>
+          <p><span class="zh">台灣搖滾創作歌手。這首收錄在 2025 年的《跟著感覺走》。</span><span class="en">Taiwanese rock singer-songwriter. This one is from his 2025 album 跟著感覺走.</span></p>
+          <iframe title="Spotify：浪人的…，張震嶽" src="https://open.spotify.com/embed/track/4cOagvJS8xGFU4VLpcp0gK?theme=0" width="100%" height="152" loading="lazy" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"></iframe>
+        </li>
+        <li>
+          <h4><span class="zh">方大同</span><span class="en">Khalil Fong</span></h4>
+          <p><span class="zh">把靈魂樂和 R&amp;B 帶進華語歌。這首出自 2014 年的《危險世界》。</span><span class="en">He brought soul and R&amp;B into Mandarin songs. From 危險世界 (2014).</span></p>
+          <iframe title="Spotify：特別的人，方大同" src="https://open.spotify.com/embed/track/0VTzUEuHYD8s7CgQ15cDPo?theme=0" width="100%" height="152" loading="lazy" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"></iframe>
+        </li>
+      </ul>
+    </div>
+    <div>
+      <h3><span class="zh">海外</span><span class="en">International</span></h3>
+      <ul>
+        <li>
+          <h4>SZA</h4>
+          <p><span class="zh">美國 R&amp;B 創作歌手。這首收錄在《SOS》豪華版。</span><span class="en">American R&amp;B singer-songwriter. From the deluxe edition of SOS.</span></p>
+          <iframe title="Spotify：Crybaby，SZA" src="https://open.spotify.com/embed/track/1g7pFO1WtclKCuIQiS8sNM?theme=0" width="100%" height="152" loading="lazy" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"></iframe>
+        </li>
+        <li>
+          <h4>Daniel Caesar</h4>
+          <p><span class="zh">加拿大 R&amp;B 創作歌手，曾獲葛萊美獎。他是我歌單裡最常出現的名字。</span><span class="en">Canadian R&amp;B singer-songwriter and Grammy winner. He turns up most in my playlists.</span></p>
+          <iframe title="Spotify：Who Knows，Daniel Caesar" src="https://open.spotify.com/embed/track/6DH13QYXK7lKkYHSU88N48?theme=0" width="100%" height="152" loading="lazy" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"></iframe>
+        </li>
+        <li>
+          <h4>Justin Bieber</h4>
+          <p><span class="zh">加拿大流行歌手，少年時期因 YouTube 影片被發掘。這首出自 2021 年的《Justice》。</span><span class="en">Canadian pop singer discovered on YouTube as a teenager. From Justice (2021).</span></p>
+          <iframe title="Spotify：Off My Face，Justin Bieber" src="https://open.spotify.com/embed/track/3T03rPwlL8NVk1yIaxeD8U?theme=0" width="100%" height="152" loading="lazy" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"></iframe>
+        </li>
+        <li>
+          <h4>wave to earth</h4>
+          <p><span class="zh">2019 年在首爾成軍的三人獨立搖滾樂團，帶一點爵士味。</span><span class="en">An indie rock trio formed in Seoul in 2019, with a touch of jazz.</span></p>
+          <iframe title="Spotify：seasons，wave to earth" src="https://open.spotify.com/embed/track/5VBjyOQzqlPNgdRPMM6prF?theme=0" width="100%" height="152" loading="lazy" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"></iframe>
+        </li>
+        <li>
+          <h4>Bruno Mars</h4>
+          <p><span class="zh">美國流行與 R&amp;B 歌手。這是 2026 年專輯《The Romantic》的開場曲。</span><span class="en">American pop and R&amp;B singer. The opening track of The Romantic (2026).</span></p>
+          <iframe title="Spotify：Risk It All，Bruno Mars" src="https://open.spotify.com/embed/track/5y2ijHECwFYWqcAHKTZgzD?theme=0" width="100%" height="152" loading="lazy" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"></iframe>
+        </li>
+      </ul>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer id="contact">
+  <h2><span class="zh">聯絡我</span><span class="en">Contact</span></h2>
+  <p><a class="mail" href="mailto:112501014@g.nccu.edu.tw">112501014@g.nccu.edu.tw</a></p>
+  <p class="made"><span class="zh">本站由 Kevin 與 Claude 共同製作，2026。</span><span class="en">Made by Kevin with Claude, 2026.</span></p>
+</footer>
+
+<dialog id="big"><img alt=""><button type="button"><span class="zh">關閉</span><span class="en">Close</span></button></dialog>
+
+<script src="script.js"></script>
+</body>
+</html>
