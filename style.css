@@ -19,6 +19,8 @@ ul{list-style:none}
 img{display:block;width:100%;height:auto}
 a{color:inherit;text-underline-offset:.25em}
 :focus-visible{outline:3px solid var(--violet);outline-offset:3px}
+.en,[lang=en]{font-family:"Noto Sans","Segoe UI",Arial,var(--sans)}
+html[lang=en]{font-family:inherit}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 .nb{display:inline-block}
 .skip{position:absolute;left:-999px}.skip:focus{left:12px;top:12px;z-index:20;background:#fff;padding:8px 14px}
@@ -66,7 +68,7 @@ h1{font-weight:900;line-height:1.02;display:flex;flex-wrap:wrap;align-items:base
 @keyframes pop{from{transform:scale(.7);opacity:0}}
 .go{display:flex;flex-wrap:wrap;gap:2px 22px;margin-top:2px}
 .go a{color:var(--ink);font-weight:700;padding:4px 0}
-.pop{position:absolute;right:-14px;bottom:44px;background:var(--ink);color:#fff;border:var(--line);font-weight:900;font-size:clamp(24px,2.8vw,36px);line-height:1.2;padding:8px 20px;transform:rotate(-9deg);box-shadow:5px 5px 0 var(--k)}
+.pop{position:absolute;z-index:3;right:-14px;bottom:44px;background:var(--ink);color:#fff;border:var(--line);font-weight:900;font-size:clamp(24px,2.8vw,36px);line-height:1.2;padding:8px 20px;transform:rotate(-9deg);box-shadow:5px 5px 0 var(--k)}
 /* 三種語言的招呼語 */
 .tape{overflow:hidden;background:var(--k);color:var(--y);transform:rotate(-1.4deg) scale(1.02);font-weight:900;font-size:22px;padding:9px 0;position:relative;z-index:2}
 .tape div{display:flex;width:max-content;animation:run 48s linear infinite}
@@ -146,7 +148,17 @@ dd{background:#fff;border:3px solid var(--k);padding:5px 10px;margin-top:12px;fo
 .clip{flex:1 1 0;max-width:270px;aspect-ratio:9/16;border:var(--line);background:#000;box-shadow:7px 7px 0 var(--k)}
 .clip:first-child{transform:rotate(-1.2deg)}.clip:last-child{transform:rotate(1.2deg)}
 .clip iframe{display:block;width:100%;height:100%;border:0}
-dd a{font-weight:700}
+dd a{font-weight:700;display:inline-block;padding:7px 8px;margin:-4px -4px -7px}
+
+.moved{color:var(--soft);font-size:15px}
+/* 選訪客後，排到前面的分組會標上顏色 */
+.group.first{border-top-color:var(--ink)}
+
+/* 製作過程 */
+.making .strip{margin-top:44px}
+.roles{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:34px}
+.roles div{border:var(--line);padding:18px 22px}
+.roles h3{font-weight:900;font-size:21px}
 
 /* 歌單：深色播放清單 */
 .music{background:#121212;color:#fff}
@@ -158,6 +170,9 @@ dd a{font-weight:700}
 .cols li{padding:20px 0 6px}
 .cols p{color:#c4c4c4;font-size:15px;line-height:1.7;margin-bottom:10px}
 .cols iframe{display:block;border:0;border-radius:12px;background:#282828}
+
+/* 手機先顯示 4 首 */
+.more-songs{display:none;margin:22px auto 0;font:700 16px/1.2 var(--sans);padding:14px 22px;background:#1ed760;color:var(--k);border:0;border-radius:999px;cursor:pointer}
 
 footer{background:var(--y);border-top:6px solid var(--k);padding:clamp(40px,6vw,70px) var(--pad)}
 footer>*{max-width:1180px;margin-inline:auto}
@@ -192,6 +207,9 @@ footer h2{margin:0 0 20px max(0px,calc((100% - 1180px)/2));background:#fff}
   .poster{justify-self:start;max-width:300px}
 }
 @media(max-width:560px){
+  .folded .cols li:nth-child(n+3){display:none}
+  .folded .more-songs{display:block}
+  .roles{grid-template-columns:minmax(0,1fr)}
   .items.two,.two,.banners,.pair,.cols{grid-template-columns:minmax(0,1fr)}
   .pick button{padding:12px 13px}
   .strip li{padding:12px 10px 14px}
