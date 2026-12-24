@@ -139,6 +139,15 @@ html[data-lang=en] dt{font-size:clamp(24px,2.7vw,34px)}
 dt svg{-webkit-text-stroke:0}
 dd{background:#fff;border:3px solid var(--k);padding:5px 10px;margin-top:12px;font-weight:500;font-size:15px;line-height:1.6}
 
+.clips{display:grid;grid-template-columns:1fr 1.5fr;gap:28px 40px;align-items:center;margin-top:34px;border:var(--line);padding:28px clamp(18px,3vw,40px);background:radial-gradient(circle,#ffb37a 30%,transparent 33%) 0 0/14px 14px #ffd3ad}
+.clips-text{background:#fff;border:3px solid var(--k);padding:16px 20px;transform:rotate(-1.5deg)}
+.clips h3{font-weight:900;font-size:24px;line-height:1.4}
+.reel{display:flex;gap:22px;justify-content:center}
+.clip{flex:1 1 0;max-width:270px;aspect-ratio:9/16;border:var(--line);background:#000;box-shadow:7px 7px 0 var(--k)}
+.clip:first-child{transform:rotate(-1.2deg)}.clip:last-child{transform:rotate(1.2deg)}
+.clip iframe{display:block;width:100%;height:100%;border:0}
+dd a{font-weight:700}
+
 /* 歌單：深色播放清單 */
 .music{background:#121212;color:#fff}
 .music h2{color:var(--k);box-shadow:6px 6px 0 #1ed760}
@@ -178,6 +187,8 @@ footer h2{margin:0 0 20px max(0px,calc((100% - 1180px)/2));background:#fff}
   .tape{font-size:18px}
   .facts{grid-column:1}
   .strip,.off dl{grid-template-columns:1fr 1fr}
+  .clips{grid-template-columns:minmax(0,1fr)}
+  .reel{gap:14px}
   .poster{justify-self:start;max-width:300px}
 }
 @media(max-width:560px){
