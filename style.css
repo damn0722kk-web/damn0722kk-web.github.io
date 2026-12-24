@@ -126,12 +126,18 @@ figcaption{font-size:14px;line-height:1.6;color:var(--soft);padding-top:8px}
 .flip{grid-template-columns:1fr 1.25fr}
 .poster{max-width:380px;justify-self:end;width:100%}
 
-.off dl{display:grid;grid-template-columns:1fr 1fr 1.6fr;gap:16px;margin-top:34px}
-.off dl div{border:var(--line);padding:26px 28px;min-height:190px;display:flex;flex-direction:column;justify-content:flex-end;background:radial-gradient(circle,#ff9cc3 30%,transparent 33%) 0 0/14px 14px #ffc4db;transform:rotate(-1.5deg)}
-.off dl div:nth-child(2){background:radial-gradient(circle,#b494ff 30%,transparent 33%) 0 0/14px 14px #d9c8ff;transform:rotate(1.2deg)}
-.off dl div:nth-child(3){background:radial-gradient(circle,#74d3c5 30%,transparent 33%) 0 0/14px 14px #a9ebe0;transform:rotate(1deg)}
-dt{font-weight:900;font-size:clamp(38px,5vw,60px);line-height:1.15;color:#fff;-webkit-text-stroke:9px var(--k);paint-order:stroke fill}
-dd{align-self:flex-start;background:#fff;border:3px solid var(--k);padding:4px 12px;margin-top:12px;font-weight:500}
+.off dl{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:34px}
+.off dl div{--t:#ffc4db;--o:#ff9cc3;border:var(--line);padding:20px 18px 22px;background:radial-gradient(circle,var(--o) 30%,transparent 33%) 0 0/14px 14px var(--t);transform:rotate(-1.5deg)}
+.off dl div:nth-child(2){--t:#fff0a3;--o:#ffdc4a;transform:rotate(1.2deg)}
+.off dl div:nth-child(3){--t:#a9ebe0;--o:#74d3c5;transform:rotate(-.8deg)}
+.off dl div:nth-child(4){--t:#ffd3ad;--o:#ffb37a;transform:rotate(1.5deg)}
+.off svg{display:block;width:min(150px,80%);height:auto;margin:0 auto 10px;overflow:visible}
+.off dl div:hover svg{animation:wiggle .5s ease-in-out}
+@keyframes wiggle{25%{transform:rotate(-8deg)}75%{transform:rotate(8deg)}}
+dt{font-weight:900;font-size:clamp(28px,3.3vw,42px);line-height:1.2;color:#fff;-webkit-text-stroke:8px var(--k);paint-order:stroke fill;text-align:center}
+html[data-lang=en] dt{font-size:clamp(24px,2.7vw,34px)}
+dt svg{-webkit-text-stroke:0}
+dd{background:#fff;border:3px solid var(--k);padding:5px 10px;margin-top:12px;font-weight:500;font-size:15px;line-height:1.6}
 
 /* 歌單：深色播放清單 */
 .music{background:#121212;color:#fff}
@@ -171,11 +177,11 @@ footer h2{margin:0 0 20px max(0px,calc((100% - 1180px)/2));background:#fff}
   .pop{right:8px;bottom:22px}
   .tape{font-size:18px}
   .facts{grid-column:1}
-  .strip{grid-template-columns:1fr 1fr}
+  .strip,.off dl{grid-template-columns:1fr 1fr}
   .poster{justify-self:start;max-width:300px}
 }
 @media(max-width:560px){
-  .items.two,.two,.banners,.pair,.off dl,.cols{grid-template-columns:minmax(0,1fr)}
+  .items.two,.two,.banners,.pair,.cols{grid-template-columns:minmax(0,1fr)}
   .pick button{padding:12px 13px}
   .strip li{padding:12px 10px 14px}
 }
